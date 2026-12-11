@@ -1,17 +1,39 @@
-/target/
-**/target/
+# Build and IDE output
+target/
+/bin/
+/.verify.*/
+*.class
+*.log
+hs_err_pid*
+replay_pid*
+.metadata/
 .idea/
 .vscode/
 .settings/
 .classpath
 .project
 *.iml
-*.log
 *.mv.db
 *.trace.db
+
+# Local verification evidence (may contain user and workspace paths)
+/target-negative.log
+/target-verify.log
+
+# Local configuration and credentials
 .env
 .env.*
-/config/
+/config/**
+!/config/**/
+!/config/**/*.example.*
+!/config/**/*.sample.*
+!/config/**/*.template.*
+.mvn/settings.xml
+.mvn/settings-local.xml
+application-local.yaml
+application-local.yml
+application-secrets.yaml
+application-secrets.yml
 **/config/application.properties
 application-local.properties
 application-secrets.properties
@@ -20,3 +42,11 @@ secrets/
 *.key
 *.p12
 *.jks
+
+# Keep explicitly named templates visible for review.
+!.env.example
+!.env.sample
+!.env.template
+!*.example
+!*.sample
+!*.template

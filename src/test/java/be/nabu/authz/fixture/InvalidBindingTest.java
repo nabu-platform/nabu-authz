@@ -22,12 +22,8 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 
 class InvalidBindingTest {
 	private static QuarkusExtensionTest rejects(Class<?> endpoint, Class<?> model, String diagnosis, Class<?>... declarations) {
-		return new QuarkusExtensionTest().withApplicationRoot(jar -> jar.addClasses(endpoint, UnknownGrant.class, UnmappedGrant.class)
-			.addClass(model).addClasses(declarations)
-			.addAsResource("application.properties"))
-			.overrideConfigKey("quarkus.datasource.jdbc.url", "jdbc:h2:mem:authz_invalid")
-			.overrideConfigKey("quarkus.devservices.enabled", "false")
-			.overrideConfigKey("quarkus.http.test-port", "0")
+		return TestApplication.withArchive(jar -> jar.addClasses(endpoint, UnknownGrant.class, UnmappedGrant.class)
+			.addClass(model).addClasses(declarations))
 			.assertException(failure -> {
 				Throwable cause = failure;
 				while (cause != null && !String.valueOf(cause.getMessage()).contains(diagnosis)) {
